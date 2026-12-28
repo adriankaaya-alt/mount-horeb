@@ -1,0 +1,6 @@
+{
+  "name": "Mount Horeb Recreational Organization",
+  "description": "Online integrated management platform for Mount Horeb Recreational Organization with role-based access, patient care, financial accountability, spiritual care, and quarterly reporting in English and Kiswahili.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F7F8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F1F4F0;
+  --color-line: #E1E5DF;
+  --color-line-strong: #CBD3C8;
+  --color-ink: #1B241F;
+  --color-ink-muted: #54635B;
+  --color-ink-soft: #75837B;
+
+  --color-sanctuary: #245440;
+  --color-sanctuary-dark: #1A3E2F;
+  --color-sanctuary-soft: #EBF3EE;
+  --color-gold: #9A7B3E;
+  --color-gold-soft: #F9F3E6;
+
+  --color-status-ok: #1E6B47;
+  --color-status-warn: #9A6316;
+  --color-status-err: #A62E2E;
+  --color-status-info: #23527C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  input, select, textarea, button {
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sanctuary-horizon {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(154, 123, 62, 0.08), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(36, 84, 64, 0.07), transparent 60%),
+    linear-gradient(180deg, #F4F6F2 0%, #F7F8F6 55%, #EFF2EC 100%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

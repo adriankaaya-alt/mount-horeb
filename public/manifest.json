@@ -1,0 +1,21 @@
+{
+  "name": "Mount Horeb Recreational Organization",
+  "short_name": "Mount Horeb",
+  "description": "Online integrated management platform for Mount Horeb Recreational Organization.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F6",
+  "theme_color": "#245440",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23245440'/%3E%3Cpath d='M96 36v72M72 60h48M36 144l40-52 24 28 20-24 36 48H36z' stroke='%23F7F8F6' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23245440'/%3E%3Cpath d='M256 96v192M192 160h128M96 384l108-138 64 74 52-64 96 128H96z' stroke='%23F7F8F6' stroke-width='20' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

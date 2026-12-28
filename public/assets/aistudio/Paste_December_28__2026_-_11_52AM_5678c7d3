@@ -1,0 +1,1283 @@
+# MASTER PROJECT PROMPT
+# MOUNT HOREB RECREATIONAL ORGANIZATION
+## TIER 3 — ADVANCED ONLINE INTEGRATED MANAGEMENT SYSTEM
+
+**PROJECT TYPE:** Complete production-ready online management platform  
+**DEVELOPMENT ENVIRONMENT:** Kali Linux (WSL2)  
+**FRONTEND:** HTML5, CSS3, JavaScript  
+**BACKEND:** Python FastAPI  
+**DATABASE:** PostgreSQL  
+**DEPLOYMENT:** Secure cloud hosting  
+**CURRENCY:** Tanzanian Shillings (TSh)  
+**LANGUAGES:** English and Kiswahili  
+**ACCESS MODEL:** Strict Role-Based Access Control (RBAC)
+
+---
+
+# 1. YOUR ROLE AND OBJECTIVE
+
+Act as a senior software architect, full-stack developer, database engineer, cybersecurity specialist, UI/UX designer, and deployment engineer.
+
+Your assignment is to rebuild the Mount Horeb Recreational Organization Management System from the beginning into an advanced, secure, centralized, online management platform.
+
+This is not a simple website, a static HTML page, or a frontend demonstration.
+
+Build a complete operational management system with a real backend, centralized database, authentication, permissions, financial controls, reporting, audit logging, and cloud deployment.
+
+The system must preserve the existing functionality and migrate legitimate existing records from the supplied source files.
+
+Do not remove existing modules simply to make development easier.
+
+Do not invent real patient records, staff identities, financial transactions, or organizational information.
+
+Where information is missing, create a clearly identified configuration option or record the question for administrator confirmation.
+
+# 2. MANDATORY ONLINE ARCHITECTURE
+
+The system MUST be fully online.
+
+This is a non-negotiable requirement.
+
+The final application must operate independently of the user's personal computer.
+
+## 2.1 Online access
+
+Authorized staff must be able to access the same system through a secure web address using:
+
+- Desktop computers.
+- Laptops.
+- Android phones.
+- iPhones.
+- Tablets.
+- Different internet connections and locations.
+
+The system must not require Kali Linux or Python to be installed on staff devices.
+
+Provide a permanent production HTTPS URL and support a custom domain.
+
+## 2.2 Centralized architecture
+
+Build the following architecture:
+
+**Frontend**
+- HTML5.
+- CSS3.
+- JavaScript.
+- Responsive administrative interface.
+- API-driven data access.
+
+**Backend**
+- Python FastAPI.
+- REST API.
+- Server-side authentication.
+- Server-side permission enforcement.
+- Input validation.
+- Financial transaction handling.
+- Reporting services.
+
+**Database**
+- PostgreSQL.
+- Centralized persistent records.
+- Relational data structure.
+- Foreign-key relationships.
+- Database transactions.
+- Indexing.
+- Automated backups.
+
+**Infrastructure**
+- Cloud-hosted frontend.
+- Cloud-hosted backend.
+- Managed or properly maintained PostgreSQL.
+- HTTPS.
+- Secure environment variables.
+- Persistent file storage.
+- Monitoring and recovery procedures.
+
+You may recommend a suitable cloud provider, but you must explain the deployment architecture and produce the actual configuration required to deploy it.
+
+Do not present a local development server as production hosting.
+
+Do not use browser localStorage as the primary database.
+
+Do not use a static HTML file as the completed system.
+
+## 2.3 Multi-user synchronization
+
+Every authorized employee must work with the same centralized database.
+
+Examples:
+
+- Reception registers a patient.
+- The backend saves the record.
+- Authorized users can see the updated information.
+- The accountant records a payment or cash handover.
+- The coordinator reviews expenses.
+- Reports update from the same central records.
+
+Use safe database transactions to prevent conflicting updates and financial inconsistencies.
+
+# 3. SOURCE FILES AND DATA PRESERVATION
+
+Use the supplied source materials as the primary specification:
+
+1. `Mount_Horeb_Mfumo_wa_Wagonjwa_na_Fedha (1).xlsx`
+2. `Transcribed Handwritten Notes.pdf`
+3. The existing Mount Horeb Tier 2 HTML management system, when supplied.
+
+Study the workbook sheets, formulas, dropdowns, data relationships, and handwritten corrections before implementation.
+
+The workbook contains these sections:
+
+1. Maelekezo.
+2. Wagonjwa.
+3. Next of Kin.
+4. Malipo.
+5. Mapokezi ya Fedha.
+6. Matumizi.
+7. Maoni ya Mgonjwa.
+8. Maoni ya Aliyemleta.
+9. Ripoti ya Miezi 3.
+10. Orodha.
+
+Preserve the existing business logic and translate it into proper database tables, backend services, and application interfaces.
+
+## 3.1 Data capacities
+
+Preserve the original workbook's initial capacities as a minimum:
+
+| Module | Initial capacity |
+|---|---:|
+| Patients | 300 |
+| Next of Kin | 300 |
+| Payments | 300 |
+| Cash handovers | 100 |
+| Expenses | 100 |
+| Patient feedback | 200 |
+| Collector feedback | 200 |
+
+These must be expandable. Do not impose these numbers as permanent database limits.
+
+## 3.2 Patient file numbers
+
+Preserve the existing Mount Horeb patient file-number format:
+
+`MH-0001` through `MH-0300`.
+
+New numbers must be generated safely and sequentially.
+
+Never assign the same active file number to two different patients.
+
+Do not assume all 300 numbers represent existing patient records.
+
+## 3.3 Migration requirements
+
+Build a controlled migration system that can import:
+
+- Existing Excel records.
+- Existing application JSON backups.
+- Other valid exported records from the Tier 2 system.
+
+Include:
+
+- Data validation.
+- Duplicate detection.
+- File-number preservation.
+- Date and currency validation.
+- Import preview.
+- Error reports.
+- Import confirmation.
+- Migration logs.
+- Backup before migration.
+
+Never import the example patient Asha J. Mushi from the workbook instructions as a real patient.
+
+Do not silently discard invalid records. Report them for review.
+
+# 4. USER ACCOUNTS AND STRICT ROLE PERMISSIONS
+
+This is one of the most important parts of the system.
+
+Implement strict Role-Based Access Control.
+
+Permissions must be checked by the backend on every protected API request.
+
+Hiding buttons in the frontend is NOT sufficient.
+
+Use deny-by-default access.
+
+Every account must have an assigned role and an active or suspended status.
+
+## 4.1 Roles
+
+Create these seven roles:
+
+1. Administrator.
+2. Mhasibu — Accountant.
+3. Reception.
+4. Mratibu — Coordinator.
+5. Katekista — Catechist.
+6. Mlezi wa Kituo — Centre Caretaker.
+7. Wahudumu wa Kiroho — Spiritual Attendants.
+
+## 4.2 Administrator
+
+The administrator has full system administration access.
+
+The administrator can:
+
+- View all modules.
+- Create staff accounts.
+- Edit staff accounts.
+- Suspend and reactivate accounts.
+- Assign roles.
+- Configure permissions.
+- Reset staff passwords.
+- View all patient records.
+- Manage patient records.
+- Review financial records.
+- Review expenses and approvals.
+- View all reports.
+- View audit logs.
+- Manage system settings.
+- Manage backups.
+- Review security events.
+- Manage attendant configurations.
+- Manage appointments and projects.
+
+The administrator must be created through a secure initial setup process.
+
+Do not hardcode permanent production credentials.
+
+## 4.3 Mhasibu — Accountant
+
+The accountant has access to accounting and financial management.
+
+Allowed functions:
+
+- View financial dashboard.
+- View payment records.
+- Record authorized payments.
+- View outstanding balances.
+- Record cash handovers.
+- Reconcile cash received from Reception.
+- Record the amount counted.
+- View differences.
+- View expenses.
+- View expense approval status.
+- Generate financial reports.
+- View financial transaction history.
+
+The accountant must not automatically receive unrestricted patient-record editing privileges.
+
+Financial permissions must be separate from patient permissions.
+
+## 4.4 Reception
+
+Reception is responsible for patient registration and reception operations.
+
+Allowed functions:
+
+- Register patients.
+- View patient records.
+- Edit permitted patient information.
+- Register next of kin.
+- Record payments received.
+- Generate or record receipts.
+- View relevant patient balances.
+- View assigned reception records.
+- Access relevant patient feedback information.
+- View reception activity history.
+
+Reception must not approve its own cash reconciliation or expenses.
+
+## 4.5 Mratibu — Coordinator
+
+The coordinator must have restricted access.
+
+IMPORTANT: REMOVE THE GENERAL "ADD RECORD" FUNCTION FROM THE COORDINATOR ROLE.
+
+Allowed functions:
+
+- View and manage expense requests within the authorized approval workflow.
+- Approve expenses.
+- Reject expenses.
+- Review pending expenses.
+- View patient feedback.
+- View feedback from the person who collected or followed up the patient.
+- Review relevant feedback reports.
+- Access authorized coordination functions.
+
+Not allowed:
+
+- General patient registration.
+- General record creation.
+- Unrestricted patient editing.
+- Unrestricted financial administration.
+- Creating an expense and approving the same expense.
+
+Implement separation of duties.
+
+A user must not approve their own expense request.
+
+Record the approver, decision, date, amount, and reason.
+
+## 4.6 Katekista — Catechist
+
+Create a separate Catechist role.
+
+Do not automatically grant administrator or Reception privileges.
+
+Use configurable, explicitly assigned permissions.
+
+Until the organization confirms the exact duties, default to no access to sensitive patient or financial information.
+
+## 4.7 Mlezi wa Kituo — Centre Caretaker
+
+Create a separate Centre Caretaker role.
+
+Use configurable permissions for authorized centre-related responsibilities.
+
+Do not automatically grant access to patient financial records, patient editing, or administrative settings.
+
+Default to deny until specific permissions are configured.
+
+## 4.8 Wahudumu wa Kiroho — Spiritual Attendants
+
+This role must have a special restricted interface.
+
+REMOVE THE GENERAL DASHBOARD FROM THE SPIRITUAL ATTENDANT ROLE.
+
+Authorized modules:
+
+- Patient feedback.
+- Projects and appointments.
+- Spiritual care.
+
+The attendant must only see the minimum patient information required for an assigned task.
+
+Do not expose unrestricted patient records, financial records, staff management, or system settings.
+
+Attendants must not receive general patient registration or editing permissions.
+
+## 4.9 Permission matrix
+
+Create a central permission matrix.
+
+Every module must support permissions such as:
+
+- View.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Reject.
+- Export.
+- Print.
+- Manage.
+
+Use separate permissions where appropriate.
+
+The administrator must be able to manage role permissions without changing source code.
+
+Never allow a user to grant themselves additional permissions.
+
+# 5. PATIENT MANAGEMENT
+
+Build a complete patient registration and management module.
+
+The patient registration form must preserve these fields:
+
+- Patient file number.
+- Arrival date.
+- Arrival time.
+- Full patient name.
+- Age.
+- Service category.
+- Marital status.
+- Phone number.
+- Address or residence.
+- Parish or sub-parish.
+- Problem or reason for visiting.
+- Person who referred or sent the patient.
+- How the patient learned about Mount Horeb.
+- Other referral details.
+- Spouse's name.
+- Spouse's age.
+- Spouse's phone number.
+- Spouse's problem or reason for visiting.
+- Reception staff member.
+- Assigned attendant.
+
+## 5.1 Patient list
+
+The main patient list should display only:
+
+- Patient file number.
+- Patient name.
+- Reception staff member.
+
+Clicking a patient opens a detailed patient profile subject to permissions.
+
+Include:
+
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Patient history.
+- Payment history.
+- Feedback history.
+- Assigned attendant.
+- Relevant activity history.
+
+## 5.2 Patient editing
+
+Implement the handwritten correction concerning editing after saving.
+
+Patient editing must be controlled by permissions and an approval workflow where required.
+
+Protect formal identifiers and financial history.
+
+Do not silently alter formal patient information.
+
+Maintain previous values in the audit log.
+
+If approval is required, the original record must remain unchanged until approval is completed.
+
+Do not guess the exact approval authority for formal changes. Make it configurable and document the unresolved decision.
+
+# 6. NEXT OF KIN
+
+Each patient must support two Next of Kin records.
+
+Fields:
+
+- Patient file number.
+- Patient name.
+- Next of Kin 1 name.
+- Relationship.
+- Phone number.
+- Address.
+- Next of Kin 2 name.
+- Relationship.
+- Phone number.
+- Address.
+
+Link both records to the correct patient.
+
+Apply privacy permissions.
+
+# 7. PAYMENTS AND FINANCIAL MANAGEMENT
+
+Create a complete financial module.
+
+Payment fields:
+
+- Patient file number.
+- Patient name.
+- Date received.
+- Service provided.
+- Number of days or sessions.
+- Amount required (TSh).
+- Amount received (TSh).
+- Outstanding balance (TSh).
+- Payment method.
+- Receipt number.
+- Reception staff member.
+
+Calculate:
+
+Outstanding balance = Amount required − Amount received.
+
+Support multiple payments against one patient account.
+
+Prevent negative or inconsistent calculations.
+
+Do not allow unauthorized modification of completed financial transactions.
+
+Record corrections through an auditable adjustment process.
+
+## 7.1 Payment methods
+
+Use these options:
+
+- Taslimu.
+- Simu (M-Pesa/Tigo Pesa/Airtel Money).
+- Benki.
+
+## 7.2 Service provided
+
+The handwritten notes request options for "Huduma iliyotolewa".
+
+Create a configurable dropdown for services provided.
+
+Do not invent an authoritative list of Mount Horeb services.
+
+Allow an administrator to configure the official options.
+
+# 8. CASH HANDOVER AND RECONCILIATION
+
+Create a cash handover module.
+
+Fields:
+
+- Record number.
+- Date.
+- Receipt number.
+- Amount handed over by Reception.
+- Amount counted by Accountant.
+- Difference.
+- Reception staff member.
+- Accountant.
+
+Automatically calculate:
+
+Difference = Amount handed over − Amount counted.
+
+Maintain a complete reconciliation history.
+
+Do not allow users to erase discrepancies.
+
+Any correction must create an audit entry.
+
+# 9. EXPENSE MANAGEMENT AND APPROVAL
+
+Create an expense request and approval workflow.
+
+Fields:
+
+- Record number.
+- Date.
+- Expense category.
+- Description.
+- Amount.
+- Requesting staff member.
+- Approval status.
+- Coordinator.
+- Receipt or evidence number.
+
+Approval statuses:
+
+- Imeidhinishwa.
+- Imekataliwa.
+- Inasubiri.
+
+The coordinator can approve or reject eligible requests.
+
+A requester cannot approve their own expense.
+
+Keep the original request and every approval decision.
+
+Record rejection reasons.
+
+# 10. PATIENT FEEDBACK
+
+Build the patient feedback module.
+
+Fields:
+
+- Departure date.
+- Patient file number.
+- Patient name.
+- Attendant who served the patient.
+- Reception hospitality.
+- Medical or prayer service.
+- Attendant service.
+- Cleanliness and environment.
+- Accommodation and food.
+- Payment and receipt transparency.
+- Current health condition.
+- Would recommend the service?
+- Requires follow-up?
+- Comments and suggestions.
+
+Use the rating scale:
+
+| Rating | Meaning |
+|---|---|
+| 4 | Nzuri sana |
+| 3 | Nzuri |
+| 2 | Wastani |
+| 1 | Hafifu |
+
+Display the meaning of every rating wherever users enter or review feedback.
+
+Support filtering, summaries, and reports.
+
+# 11. COLLECTOR / FOLLOW-UP FEEDBACK
+
+IMPORTANT HANDWRITTEN CORRECTION:
+
+Change the original concept "Maoni ya Aliyemleta" to:
+
+"Maoni ya Aliyemchukua / Kumfuata"
+
+The feedback should refer to the person who collected or followed up the patient, rather than simply the person who originally brought the patient.
+
+Fields:
+
+- Date.
+- Patient file number.
+- Patient name.
+- Name of person who collected or followed up the patient.
+- Relationship with patient.
+- Phone number.
+- Reception hospitality.
+- Communication about the patient's condition.
+- Cleanliness and environment.
+- Payment and receipt transparency.
+- Patient condition at collection.
+- Would recommend the service?
+- Needs to contact the coordinator?
+- Comments and suggestions.
+
+REMOVE THE "MUDA WA KUSUBIRI" / WAITING TIME FIELD.
+
+Do not reintroduce this field elsewhere without administrator approval.
+
+# 12. DASHBOARD
+
+Build a modern administrative dashboard.
+
+The dashboard must be role-sensitive.
+
+Do not show the same dashboard to every role.
+
+## Administrator dashboard
+
+Include:
+
+- Total patients.
+- New patient registrations.
+- Active patients.
+- Total payments.
+- Total outstanding balances.
+- Cash handover summaries.
+- Total expenses.
+- Pending expense approvals.
+- Approved and rejected expenses.
+- Patient feedback summaries.
+- Appointments.
+- Recent activities.
+- Important alerts.
+
+IMPORTANT HANDWRITTEN CORRECTION:
+
+Add the outstanding patient balance to the dashboard.
+
+Display financial figures in TSh.
+
+## Accountant dashboard
+
+Display only authorized financial summaries.
+
+## Reception dashboard
+
+Display reception and patient-registration information.
+
+## Coordinator interface
+
+Do not provide a general Add Record function.
+
+Show authorized expense approvals and feedback modules.
+
+## Spiritual attendant interface
+
+Do not show the general dashboard.
+
+Show only the permitted modules:
+
+- Patient feedback.
+- Projects / Appointments.
+- Spiritual care.
+
+# 13. APPOINTMENTS AND PROJECTS
+
+Build a dedicated appointments and projects module.
+
+Include:
+
+- Appointment title.
+- Patient or participant reference where authorized.
+- Date.
+- Time.
+- Assigned staff member.
+- Description.
+- Status.
+- Notes.
+- Follow-up status.
+
+Support calendar and list views.
+
+Apply role-based access and patient confidentiality.
+
+# 14. SPIRITUAL CARE
+
+Build a dedicated spiritual care module.
+
+Support:
+
+- Assigned patient or case reference.
+- Assigned spiritual attendant.
+- Care date.
+- Spiritual care activity.
+- Notes.
+- Follow-up requirement.
+- Follow-up date.
+- Status.
+
+Restrict access to authorized personnel.
+
+Use minimum necessary patient information.
+
+Protect sensitive notes from unauthorized access.
+
+# 15. ATTENDANT MANAGEMENT
+
+Provide five configurable attendant positions:
+
+- Attendant 1.
+- Attendant 2.
+- Attendant 3.
+- Attendant 4.
+- Attendant 5.
+
+The existing workbook lists:
+
+- Mwalimu Stive Dennis.
+- Judith Sulle.
+
+Preserve these names as existing options.
+
+Do not invent names for attendants 3–5.
+
+Allow the administrator to add, rename, deactivate, and assign attendants.
+
+Maintain historical references if an attendant is deactivated.
+
+# 16. ATTENDANCE AND STAFF MANAGEMENT
+
+Build staff management with:
+
+- Staff name.
+- Username.
+- Role.
+- Account status.
+- Date created.
+- Last login.
+- Password reset.
+- Attendance records where authorized.
+
+The administrator controls account creation.
+
+Do not allow public account registration.
+
+Keep individual user accounts. Never use one shared login for multiple employees.
+
+# 17. ACTIVITY LOG AND AUDIT TRAIL
+
+Create a comprehensive activity log.
+
+Record:
+
+- User.
+- Role.
+- Action.
+- Module.
+- Record reference.
+- Date and time.
+- Previous value where relevant.
+- New value where relevant.
+- Approval decision.
+- Login and logout events.
+- Failed login attempts.
+- Sensitive data access where appropriate.
+
+Audit logs must be protected from ordinary users.
+
+Do not allow users to erase their own audit history.
+
+The handwritten note also mentions "Record kwa Father".
+
+This instruction is ambiguous. Do not invent a Father module or assume what it means.
+
+Place it in the clarification register for the administrator.
+
+# 18. QUARTERLY REPORTING
+
+Rebuild the workbook's quarterly reporting logic.
+
+The original report uses the first month entered in cell B4.
+
+Create a reporting interface where an authorized user selects the first month of a reporting quarter.
+
+Calculate totals from actual database records.
+
+Include:
+
+- Patient totals.
+- Registration trends.
+- Payment totals.
+- Outstanding balances.
+- Cash handover totals.
+- Reconciliation differences.
+- Expense totals.
+- Approved expenses.
+- Rejected expenses.
+- Pending expenses.
+- Patient feedback summaries.
+- Collector feedback summaries.
+- Attendant performance summaries where authorized.
+
+Preserve the original narrative sections corresponding to sections 8–11 of the workbook.
+
+Allow authorized users to enter the narrative sections.
+
+Do not replace actual database totals with manually typed figures.
+
+Support:
+
+- PDF export.
+- Excel export.
+- Print-ready reports.
+- Date filtering.
+- Monthly summaries.
+- Quarterly summaries.
+
+All reports must respect role permissions.
+
+# 19. DROPDOWNS AND CONFIGURATION
+
+Preserve existing workbook dropdown options.
+
+## Service category
+
+- Mwanaume.
+- Mwanamke.
+- Wanandoa.
+
+## Marital status
+
+- Hajaoa/Hajaolewa.
+- Ameoa/Ameolewa.
+- Mjane/Mgane.
+- Ametengana/Talaka.
+
+## Referral source
+
+- Kanisani/Parokiani.
+- Tangazo la kanisa.
+- Rafiki/Ndugu.
+- Mgonjwa wa awali.
+- Redio/TV.
+- Mitandao ya kijamii.
+- Kipeperushi/Bango.
+- Kiongozi wa dini.
+- Hospitali/Daktari.
+- Mengineyo (andika).
+
+When Mengineyo is selected, show an additional text field.
+
+## Payment method
+
+- Taslimu.
+- Simu (M-Pesa/Tigo Pesa/Airtel Money).
+- Benki.
+
+## Expense categories
+
+Preserve:
+
+- Bill ya Umeme.
+- Bajeti ya Chakula.
+- Bajeti ya Malazi.
+- Bajeti ya Usafi.
+- Mahitaji ya Dharura.
+
+Allow authorized configuration of additional categories.
+
+## Yes/no options
+
+- Ndiyo.
+- Hapana.
+
+## Feedback ratings
+
+- 4 — Nzuri sana.
+- 3 — Nzuri.
+- 2 — Wastani.
+- 1 — Hafifu.
+
+All dropdowns must be manageable through authorized settings.
+
+# 20. DESIGN AND USER EXPERIENCE
+
+Create a modern, professional, elegant institutional management interface.
+
+The design should communicate:
+
+- Trust.
+- Care.
+- Organization.
+- Professionalism.
+- Accountability.
+- A Christian ministry and recreational-care environment.
+
+Use:
+
+- Clean typography.
+- Professional color palette.
+- Consistent spacing.
+- Clear navigation.
+- Responsive layouts.
+- Professional tables.
+- Search and filter controls.
+- Confirmation dialogs.
+- Toast notifications.
+- Loading states.
+- Error handling.
+- Accessible forms.
+
+Do not overcrowd the interface.
+
+Make the system easy for staff with limited technical experience.
+
+Support English and Kiswahili interface languages.
+
+Provide a language switcher.
+
+Preserve original Swahili terminology where it is meaningful to the organization.
+
+# 21. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+
+- Argon2id password hashing.
+- Secure authentication.
+- Server-side RBAC.
+- HTTPS.
+- Secure session cookies.
+- CSRF protection where applicable.
+- Rate limiting.
+- Login attempt monitoring.
+- Strong password requirements.
+- Secure password reset.
+- Session expiration after 15 minutes of inactivity.
+- Input validation.
+- SQL injection protection through safe database access.
+- XSS protection.
+- Secure file upload validation.
+- Environment-based secrets.
+- Least-privilege database accounts.
+- Audit logging.
+- Database backups.
+- Secure error messages.
+
+Never:
+
+- Store plaintext passwords.
+- Hardcode production credentials.
+- Expose database credentials in frontend code.
+- Trust frontend permission checks.
+- Allow anonymous access to patient records.
+- Expose private records through public URLs.
+- Put sensitive patient information in application logs unnecessarily.
+
+Use HTTPS for every production request.
+
+# 22. BACKUPS AND RECOVERY
+
+Create an administrator-only backup and recovery module.
+
+Include:
+
+- Scheduled database backups.
+- Manual backups.
+- Encrypted backup storage where supported.
+- Backup history.
+- Restore procedure.
+- Backup verification.
+- Migration backup.
+- Recovery documentation.
+
+A backup must be restorable.
+
+Do not claim backups are successful without verifying their completion.
+
+# 23. DATABASE DESIGN
+
+Create a properly normalized PostgreSQL database.
+
+At minimum, consider these entities:
+
+- users.
+- roles.
+- permissions.
+- role_permissions.
+- patients.
+- patient_edit_requests.
+- next_of_kin.
+- services.
+- payments.
+- receipts.
+- cash_handovers.
+- cash_reconciliations.
+- expenses.
+- expense_approvals.
+- patient_feedback.
+- collector_feedback.
+- attendants.
+- appointments.
+- projects.
+- spiritual_care_records.
+- attendance.
+- audit_logs.
+- system_settings.
+- backup_records.
+
+Create appropriate foreign keys, indexes, unique constraints, timestamps, and data validation.
+
+Use database transactions for financial operations.
+
+Do not put all system information into one unstructured table.
+
+# 24. DEVELOPMENT ENVIRONMENT — KALI LINUX
+
+The development workstation is Kali Linux running through WSL2.
+
+Prepare a clean project structure:
+
+`~/MOUNT_HOREB/`
+
+Suggested structure:
+
+- backend/
+- frontend/
+- database/
+- migrations/
+- scripts/
+- tests/
+- deployment/
+- documentation/
+- backups/
+- .env.example
+- README.md
+
+Provide exact installation commands and step-by-step instructions.
+
+Use a Python virtual environment.
+
+Keep development and production configuration separate.
+
+Kali Linux is for development and security testing only.
+
+The production system must not depend on the workstation being switched on.
+
+# 25. TESTING AND QUALITY ASSURANCE
+
+Create automated tests for:
+
+- Authentication.
+- Every role's permissions.
+- Unauthorized API access.
+- Patient registration.
+- Patient editing.
+- Next of Kin.
+- Payments.
+- Outstanding balances.
+- Cash reconciliation.
+- Expense approval.
+- Self-approval prevention.
+- Patient feedback.
+- Collector feedback.
+- Reporting.
+- Backup and restoration.
+- Data migration.
+- Multi-user access.
+
+Test every role independently.
+
+Include negative permission tests.
+
+Examples:
+
+- A coordinator must not access general patient registration.
+- A spiritual attendant must not access the administrator dashboard.
+- Reception must not approve its own cash handover.
+- An accountant must not access administrator account management.
+- A suspended user must not access protected APIs.
+- A user must not change their own role through an API request.
+
+A successful login alone does not prove that access control is correct.
+
+# 26. PRODUCTION DEPLOYMENT
+
+The final product must be deployed online.
+
+Provide:
+
+1. Production-ready frontend.
+2. Production-ready FastAPI backend.
+3. PostgreSQL database configuration.
+4. Hosting configuration.
+5. HTTPS configuration.
+6. Domain connection instructions.
+7. Environment variable configuration.
+8. Database migration commands.
+9. Production startup configuration.
+10. Backup scheduling.
+11. Monitoring configuration.
+12. Recovery instructions.
+
+The deployment must support multiple staff members working simultaneously from different locations.
+
+The production URL must remain available when the development computer is turned off.
+
+If Google AI Studio cannot deploy a component directly, generate the necessary production files and exact deployment instructions for a suitable cloud hosting provider.
+
+Do not claim that the application is live until it has actually been deployed and tested.
+
+# 27. DELIVERABLES
+
+Deliver the complete project, not just a design.
+
+Required deliverables:
+
+- Complete frontend source code.
+- Complete backend source code.
+- PostgreSQL schema.
+- Database migrations.
+- Authentication system.
+- Role and permission system.
+- All required management modules.
+- Data migration scripts.
+- Automated tests.
+- Backup and restoration tools.
+- Deployment configuration.
+- Environment example file.
+- Installation guide.
+- Administrator manual.
+- Staff user guide.
+- Security documentation.
+- Production deployment instructions.
+
+Include a clear explanation of how to access the deployed application.
+
+# 28. UNRESOLVED REQUIREMENTS REGISTER
+
+Do not silently guess the following:
+
+1. What exactly does "Record kwa Father" mean?
+2. What formal patient information can be edited directly, and what requires approval?
+3. Who is authorized to approve formal patient-record changes?
+4. What is the official list of services provided?
+5. What are the names of attendants 3, 4 and 5?
+6. What exact duties and permissions should Katekista have?
+7. What exact duties and permissions should Mlezi wa Kituo have?
+8. Are coordinators permitted to create expense requests, or only review and approve requests submitted by others?
+
+Implement safe defaults and make configurable items manageable by the administrator.
+
+Do not grant extra access because a requirement is unclear.
+
+# 29. IMPLEMENTATION METHOD
+
+Work in controlled phases.
+
+**PHASE 1 — Source analysis and architecture**
+- Inspect the supplied workbook and existing system.
+- Map all modules and data relationships.
+- Identify migration risks.
+- Design the database.
+- Produce the role-permission matrix.
+
+**PHASE 2 — Backend**
+- Build authentication.
+- Build role enforcement.
+- Build database models.
+- Build APIs.
+- Implement audit logging.
+- Implement financial validation.
+
+**PHASE 3 — Frontend**
+- Build the interface.
+- Build role-specific navigation.
+- Build every required module.
+- Implement responsive design.
+- Implement English/Kiswahili language support.
+
+**PHASE 4 — Data migration**
+- Validate existing records.
+- Import approved records.
+- Preserve file numbers.
+- Verify totals.
+- Produce migration reports.
+
+**PHASE 5 — Testing**
+- Test every role.
+- Test unauthorized access.
+- Test financial calculations.
+- Test reporting.
+- Test backups.
+- Test concurrent users.
+
+**PHASE 6 — Online deployment**
+- Configure cloud hosting.
+- Configure PostgreSQL.
+- Deploy the backend.
+- Deploy the frontend.
+- Configure HTTPS.
+- Connect the domain.
+- Verify the live system.
+
+**PHASE 7 — Handover**
+- Deliver documentation.
+- Explain administrator operations.
+- Explain staff access.
+- Provide backup and recovery instructions.
+
+Do not skip phases or claim a phase is complete without verification.
+
+# 30. FINAL ACCEPTANCE CRITERIA
+
+The system is complete only when:
+
+- It is genuinely online.
+- It has a working HTTPS address.
+- Multiple staff can sign in from different devices.
+- All users share the same centralized database.
+- All seven roles have the correct permissions.
+- Backend permissions prevent unauthorized access.
+- Patient records are protected.
+- Financial calculations work correctly.
+- Expense approvals enforce separation of duties.
+- Patient and collector feedback work correctly.
+- The waiting-time field has been removed.
+- The dashboard includes outstanding balances.
+- The coordinator has no general Add Record function.
+- Spiritual attendants have no general dashboard.
+- Attendants have five configurable positions.
+- Quarterly reports calculate from actual records.
+- Existing legitimate records can be migrated.
+- Backups can be restored.
+- The application works when the development computer is switched off.
+
+## FINAL INSTRUCTION
+
+Build Mount Horeb Tier 3 as a secure, professional, fully online management platform.
+
+Prioritize data integrity, strict access control, patient confidentiality, financial accountability, and reliable cloud operation.
+
+Do not deliver a local-only application.
+
+Do not deliver a mockup as a completed product.
+
+Do not weaken permissions to simplify development.
+
+Do not invent missing organizational information.
+
+If the complete system is too large to generate in one response, build it phase by phase while maintaining one consistent architecture and preserving all requirements.
+
+Begin with source analysis, the architecture, database design, and the complete role-permission matrix. Then proceed to implementation.
